@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Día {{DAY}} · {{TITLE}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*SHARED*/
+main{max-width:560px;margin:0 auto;text-align:center}
+.back{display:block;text-align:left;color:var(--mute);text-decoration:none;font-size:.9rem}
+.kicker{margin-top:1.4rem}
+.disc{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:1.4rem auto;position:relative;background:repeating-radial-gradient(circle,#15151c 0 2px,#1d1d27 2px 4px);box-shadow:0 20px 50px #000a;animation:spin 14s linear infinite}
+.disc::before{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 5%,var(--red) 6%)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent,#fff1 10%,transparent 25%,transparent 50%,#fff1 60%,transparent 75%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:clamp(30px,6vw,42px);margin:.2rem 0}
+.artist{color:var(--gold);font-style:italic;font-family:Fraunces,serif}
+.player{margin:1.6rem 0 .8rem}
+.player iframe{border:0;border-radius:14px;width:100%;height:152px}
+.cta{display:inline-block;color:var(--gold);border:1px solid var(--gold);text-decoration:none;padding:10px 20px;border-radius:999px;font-size:.9rem}
+.cta:hover{background:var(--gold);color:#111}
+.dedic{margin:2rem 0 1rem;font-family:Fraunces,serif;font-size:1.2rem;line-height:1.7;font-style:italic;padding:0 .5rem}
+.dedic::before{content:"“";display:block;font-size:3.5rem;color:var(--gold);line-height:.6}
+.sig{color:var(--mute);font-size:.9rem}
+nav{display:flex;justify-content:space-between;margin-top:2rem;font-size:.9rem}
+nav a{text-decoration:none}nav span{color:var(--mute)}
+</style></head><body><div class="stars"></div>
+<main id="m" hidden>
+<a class="back" href="../index.html" id="back">← Calendario</a>
+<div class="kicker">Día {{DAY}} · diciembre</div>
+<div class="disc"></div>
+<h1>{{TITLE}}</h1>
+<div class="artist">{{ARTIST}}</div>
+<div class="player"><iframe src="https://open.spotify.com/embed/track/{{ID}}?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="{{TITLE}} en Spotify"></iframe></div>
+<a class="cta" href="https://open.spotify.com/track/{{ID}}" target="_blank" rel="noopener">Abrir en Spotify ↗</a>
+<p class="dedic">{{QUOTE}}</p>
+<div class="sig">— con todo mi amor</div>
+<nav id="nav">{{PREV}}{{NEXT}}</nav>
+</main>
+<script>
+const DAY={{DAY}},READY=/*READY*/[],q=new URLSearchParams(location.search);
+const ov=q.get("year")&&q.get("month")&&q.get("day")?{year:+q.get("year"),month:+q.get("month"),day:+q.get("day")}:null;
+const d=ov?new Date(Date.UTC(ov.year,ov.month-1,ov.day,12)):new Date();
+const p=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
+const ok=+p.year>2026||(+p.year===2026&&(+p.month>12||(+p.month===12&&+p.day>=DAY)));
+if(!ok) location.replace("../index.html"+location.search);
+else document.getElementById("m").hidden=false;
+const s=location.search;
+document.querySelectorAll("#nav a").forEach(a=>a.href+=s);
+</script></body></html>

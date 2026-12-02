@@ -1,6 +1,78 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockups 2026</title>
-<style>body{font-family:system-ui;max-width:560px;margin:10vh auto;padding:0 20px;line-height:1.8}a{display:block;padding:12px 16px;margin:8px 0;border:1px solid #ccc;border-radius:10px;text-decoration:none;color:#222}a:hover{background:#f3f3f3}</style></head>
-<body><h1>Mockups · Adviento 2026</h1>
-<a href="mockups/a-index.html">A · Calendario (papel y lazo)</a><a href="mockups/a-day.html">A · Día</a>
-<a href="mockups/b-index.html">B · Calendario (medianoche y vinilos)</a><a href="mockups/b-day.html">B · Día</a></body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendario de Adviento 2026 🎵</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1226;--bg2:#171e3d;--gold:#e8c27a;--ink:#f3ecdc;--mute:#8d93b3;--red:#c9362f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100dvh;padding:clamp(16px,4vw,48px);
+background:radial-gradient(900px 500px at 50% -10%,#2a3270 0,transparent 70%),var(--bg);background-attachment:fixed}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff8,transparent),radial-gradient(1.5px 1.5px at 85% 70%,#fff6,transparent),radial-gradient(1px 1px at 10% 80%,#fff6,transparent),radial-gradient(1px 1px at 45% 55%,#fff5,transparent)}
+main{position:relative}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--gold)}
+h1{font-family:Fraunces,serif;font-weight:600;line-height:1.05}
+a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+main{max-width:960px;margin:0 auto}
+header{text-align:center;margin-bottom:1.6rem}
+h1{font-size:clamp(34px,6vw,60px);margin:.4rem 0}
+h1 em{color:var(--gold);font-weight:400}
+.letter{max-width:600px;margin:0 auto 2rem;color:var(--ink);opacity:.9;line-height:1.75;font-size:1.02rem;text-align:left;background:#ffffff08;border:1px solid #ffffff14;border-radius:14px;padding:1.2rem 1.4rem}
+.letter p{margin:.6rem 0}
+.today{text-align:center;color:var(--gold);font-size:.9rem;margin-bottom:2.2rem}
+.flag{background:var(--gold);color:#111;padding:2px 8px;border-radius:6px;font-size:.75rem;margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:22px}
+.rec{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:var(--ink);transition:transform .25s;margin-bottom:34px}
+.rec>div{position:absolute;inset:auto 0 -2px;transform:translateY(100%);text-align:center}
+.rec .n{display:block;font-family:Fraunces,serif;font-size:1.05rem;font-weight:600}
+.rec .s{display:block;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.open{background:repeating-radial-gradient(circle,#15151c 0 2px,#1d1d27 2px 4px);box-shadow:0 10px 30px #0008,inset 0 0 0 2px #2b2b38}
+.open::before{content:"";position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 6%,var(--red) 7%)}
+.open .n{color:var(--gold)}
+.open:hover,.open:focus-visible{transform:rotate(18deg) scale(1.06)}
+.now::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);animation:p 2s infinite}
+@keyframes p{50%{opacity:.2;transform:scale(1.06)}}
+.locked{background:var(--bg2);border:1px dashed #3a4274;opacity:.85;cursor:not-allowed}
+.locked::before{content:"🔒";font-size:1.3rem;opacity:.7}
+.locked .n{color:var(--mute)}
+</style></head><body><div class="stars"></div>
+<main>
+<header><div class="kicker">Adviento 2026</div>
+<h1>24 canciones<br><em>para ti</em></h1></header>
+<section class="letter">
+<p>Otra Navidad más, así que ya llegó la hora de tu nuevo calendario de adviento.</p>
+<p>Este año lo quiero dedicar a algo muy especial: nuestras canciones favoritas. Cada día te dedicaré una de las canciones que me has enseñado y descubierto, y que ahora me encantan.</p>
+<p>Te amo, mi bby &lt;3</p>
+</section>
+<div class="today" id="today"></div>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+const MADRID_TZ="Europe/Madrid",YEAR=2026,MONTH=12,DAYS=24;
+const READY=[1,2,3];
+const q=new URLSearchParams(location.search);
+const ov=q.get("year")&&q.get("month")&&q.get("day")?{year:+q.get("year"),month:+q.get("month"),day:+q.get("day")}:null;
+function madrid(){
+  const d=ov?new Date(Date.UTC(ov.year,ov.month-1,ov.day,12)):new Date();
+  const p=new Intl.DateTimeFormat("es-ES",{timeZone:MADRID_TZ,year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
+  return {year:+p.year,month:+p.month,day:+p.day,label:new Intl.DateTimeFormat("es-ES",{timeZone:MADRID_TZ,dateStyle:"full"}).format(d)};
+}
+const t=madrid();
+function unlocked(n){
+  if(t.year!==YEAR) return t.year>YEAR;
+  if(t.month!==MONTH) return t.month>MONTH;
+  return t.day>=n;
+}
+document.getElementById("today").innerHTML="Hoy: "+t.label+(ov?'<span class="flag">test</span>':"");
+const g=document.getElementById("grid");
+for(let n=1;n<=DAYS;n++){
+  const u=unlocked(n),ready=READY.includes(n);
+  const el=document.createElement(u&&ready?"a":"div");
+  el.className="rec "+(u?"open":"locked")+(u&&t.month===MONTH&&t.year===YEAR&&t.day===n?" now":"");
+  if(u&&ready) el.href=`days/day-${String(n).padStart(2,"0")}.html`+(ov?location.search:"");
+  el.innerHTML=`<div><span class="n">Día ${n}</span><span class="s">${u?(ready?"Escuchar":"Pronto"):"Cerrado"}</span></div>`;
+  g.appendChild(el);
+}
+setTimeout(()=>location.reload(),(()=>{const n=new Date(),m=new Date(n.toLocaleString("en-US",{timeZone:MADRID_TZ}));const x=new Date(m);x.setHours(24,0,2,0);return Math.min(x-m,6*3600e3)})());
+</script></body></html>
