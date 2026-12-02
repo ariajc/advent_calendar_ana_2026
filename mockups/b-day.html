@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup B · Día</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1226;--bg2:#171e3d;--gold:#e8c27a;--ink:#f3ecdc;--mute:#8d93b3;--red:#c9362f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100dvh;padding:clamp(16px,4vw,48px);
+background:radial-gradient(900px 500px at 50% -10%,#2a3270 0,transparent 70%),var(--bg)}
+main{max-width:560px;margin:0 auto;text-align:center}
+.back{display:block;text-align:left;color:var(--mute);text-decoration:none;font-size:.9rem}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;color:var(--gold);margin-top:1.4rem}
+.disc{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:1.4rem auto;position:relative;background:repeating-radial-gradient(circle,#15151c 0 2px,#1d1d27 2px 4px);box-shadow:0 20px 50px #000a;animation:spin 14s linear infinite}
+.disc::before{content:"";position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 5%,var(--red) 6%)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent,#fff1 10%,transparent 25%,transparent 50%,#fff1 60%,transparent 75%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(30px,6vw,42px);margin:.2rem 0}
+.artist{color:var(--gold);font-style:italic;font-family:Fraunces,serif}
+.player{margin:1.6rem 0 .8rem;border-radius:14px;overflow:hidden}
+.fake{height:152px;background:#121212;display:flex;align-items:center;gap:14px;padding:14px;text-align:left}
+.art{width:120px;height:120px;border-radius:8px;background:linear-gradient(135deg,#2a3270,var(--red));flex:none;display:grid;place-items:center;font-size:2.4rem}
+.fake small{opacity:.7}.bar{height:4px;background:#444;border-radius:2px;margin-top:14px}.bar i{display:block;width:30%;height:100%;background:#1db954;border-radius:2px}
+.cta{display:inline-block;color:var(--gold);border:1px solid var(--gold);text-decoration:none;padding:10px 20px;border-radius:999px;font-size:.9rem}
+.dedic{margin:2rem 0 1rem;font-family:Fraunces,serif;font-size:1.2rem;line-height:1.7;font-style:italic;color:var(--ink);padding:0 .5rem;position:relative}
+.dedic::before{content:"“";display:block;font-size:3.5rem;color:var(--gold);line-height:.6}
+.sig{color:var(--mute);font-size:.9rem}
+nav{display:flex;justify-content:space-between;margin-top:2rem;font-size:.9rem}
+nav a{color:var(--gold);text-decoration:none}
+.tag{position:fixed;right:12px;bottom:12px;background:var(--gold);color:#111;font-size:.75rem;padding:6px 10px;border-radius:8px}
+</style></head><body>
+<main>
+<a class="back" href="b-index.html">← Calendario</a>
+<div class="kicker">Día 2 · diciembre</div>
+<div class="disc"></div>
+<h1>Título de la canción</h1>
+<div class="artist">Artista</div>
+<div class="player"><div class="fake"><div class="art">♪</div><div style="flex:1"><b>Título de la canción</b><br><small>Artista · Spotify</small><div class="bar"><i></i></div></div></div></div>
+<a class="cta" href="#">Abrir en Spotify ↗</a>
+<p class="dedic">Aquí va tu dedicatoria: por qué esta canción, el recuerdo que trae, lo que quieres que sienta al escucharla.</p>
+<div class="sig">— con todo mi amor</div>
+<nav><a href="#">← Día 1</a><span style="color:var(--mute)">Día 3 🔒</span></nav>
+</main>
+<div class="tag">Mockup B · medianoche y vinilos</div>
+</body></html>

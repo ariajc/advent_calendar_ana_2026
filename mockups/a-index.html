@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup A · Calendario</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--paper:#fffdf8;--ink:#2a2a2a;--brown:#9c7b4b;--red:#bb2525;--green:#0a4f32;--shadow:rgba(0,0,0,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);min-height:100dvh;padding:clamp(16px,4vw,48px);
+background:radial-gradient(1200px 600px at 10% -10%,#fff 0,transparent 70%),repeating-linear-gradient(90deg,#f6f3ed 0 2px,#f3efe7 2px 4px),var(--bg)}
+.card{max-width:920px;margin:0 auto;background:var(--paper);border-radius:20px;padding:clamp(20px,4vw,48px);box-shadow:0 25px 60px var(--shadow),0 0 0 1px rgba(0,0,0,.06)}
+h1{margin:0 0 .5rem;font-size:clamp(30px,4.2vw,44px);font-weight:800;color:var(--green);letter-spacing:-.02em;padding-bottom:.5rem;border-bottom:2px dashed rgba(0,0,0,.08)}
+.note{font-family:Caveat,cursive;font-size:1.6rem;color:var(--red);margin:.2rem 0 1rem;transform:rotate(-1deg)}
+p{line-height:1.6}
+.today{color:var(--brown);font-weight:600;margin:1rem 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;border-radius:12px;text-decoration:none;font-weight:700;padding:12px;transition:transform .12s,box-shadow .12s}
+.tile .n{font-size:1.3rem}
+.tile .s{font-size:.78rem;font-weight:500;opacity:.9}
+.tile .ic{font-size:1.4rem}
+.open{background:var(--red);color:#fff;border:1px solid #a02020;box-shadow:0 6px 15px rgba(187,37,37,.35)}
+.open:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 20px rgba(187,37,37,.5)}
+.today-tile{outline:3px solid var(--green);outline-offset:3px;animation:pulse 2s infinite}
+@keyframes pulse{50%{outline-color:transparent}}
+.locked{background:#f7f4ee;color:var(--ink);opacity:.7;cursor:not-allowed;box-shadow:0 2px 6px rgba(0,0,0,.1);overflow:hidden}
+.locked::before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;background:var(--green);opacity:.35;transform:translateY(-50%)}
+.locked::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:8px;background:var(--green);opacity:.35;transform:translateX(-50%)}
+.locked>*{position:relative;z-index:2;background:rgba(255,255,255,.8);padding:2px 8px;border-radius:4px}
+.tag{position:fixed;right:12px;bottom:12px;background:var(--green);color:#fff;font-size:.75rem;padding:6px 10px;border-radius:8px}
+</style></head><body>
+<main class="card">
+<h1>🎄🎵 Calendario de Adviento: 24 canciones para ti</h1>
+<div class="note">una canción cada día, mi amor ♥</div>
+<p>Este año no hay fotos: hay música. Cada día se abre una canción que es para ti, con unas palabras mías. Pulsa, y suena en Spotify.</p>
+<div class="today">Hoy: miércoles, 2 de diciembre de 2026</div>
+<div class="grid" id="g"></div>
+</main>
+<div class="tag">Mockup A · papel y lazo</div>
+<script>
+const g=document.getElementById('g'),T=2;
+for(let d=1;d<=24;d++){
+  const u=d<=T,a=document.createElement(u?'a':'div');
+  a.className='tile '+(u?'open':'locked')+(d===T?' today-tile':'');
+  if(u)a.href='a-day.html';
+  a.innerHTML=u?`<div class="ic">♪</div><div class="n">Día ${d}</div><div class="s">Escuchar ➜</div>`:`<div class="n">Día ${d}</div><div class="s">🔒 Cerrado</div>`;
+  g.appendChild(a);
+}
+</script></body></html>
