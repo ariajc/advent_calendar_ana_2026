@@ -43,10 +43,10 @@ nav a{text-decoration:none}nav span{color:var(--mute)}
 <a class="cta" href="https://open.spotify.com/track/7Kohy4v3KLWfUXlv9N3feB" target="_blank" rel="noopener">Abrir en Spotify ↗</a>
 <p class="dedic">Sigo sorprendido de que no me lo topara antes: me encanta y, además, le maman los relojes. Puedes decir que you were my first, descubriéndomelo.</p>
 <div class="sig">— con todo mi amor</div>
-<nav id="nav"><a href="day-07.html">← Día 7</a><span></span></nav>
+<nav id="nav"><a href="day-07.html">← Día 7</a><a href="day-09.html">Día 9 →</a></nav>
 </main>
 <script>
-const DAY=8,READY=[1,2,3,4,5,6,7,8,24],q=new URLSearchParams(location.search);
+const DAY=8,READY=[1,2,3,4,5,6,7,8,9,10,11,24],q=new URLSearchParams(location.search);
 const ov=q.get("year")&&q.get("month")&&q.get("day")?{year:+q.get("year"),month:+q.get("month"),day:+q.get("day")}:null;
 const d=ov?new Date(Date.UTC(ov.year,ov.month-1,ov.day,12)):new Date();
 const p=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
