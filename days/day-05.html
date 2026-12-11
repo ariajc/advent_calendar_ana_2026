@@ -46,7 +46,7 @@ nav a{text-decoration:none}nav span{color:var(--mute)}
 <nav id="nav"><a href="day-04.html">← Día 4</a><a href="day-06.html">Día 6 →</a></nav>
 </main>
 <script>
-const DAY=5,READY=[1,2,3,4,5,6,7,8,9,10,11,24],q=new URLSearchParams(location.search);
+const DAY=5,READY=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,24],q=new URLSearchParams(location.search);
 const ov=q.get("year")&&q.get("month")&&q.get("day")?{year:+q.get("year"),month:+q.get("month"),day:+q.get("day")}:null;
 const d=ov?new Date(Date.UTC(ov.year,ov.month-1,ov.day,12)):new Date();
 const p=new Intl.DateTimeFormat("es-ES",{timeZone:"Europe/Madrid",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(d).reduce((a,x)=>(a[x.type]=x.value,a),{});
